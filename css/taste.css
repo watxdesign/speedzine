@@ -279,7 +279,8 @@ h3{font-weight:700}
   .insp .pgtitle{display:none}
   /* "How to use" makes way for the View switch on mobile */
   #coachBtn{display:none}
-  .benchhead>.grp>b{display:none}
+  .benchhead>.grp{flex-wrap:nowrap;gap:10px}
+  .benchhead>.grp>b{margin:0}
 
   /* font picker and messages slide up from the bottom too */
   .fpop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:62vh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
