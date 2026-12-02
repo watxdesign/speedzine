@@ -2,7 +2,7 @@
 {
   const el = document.getElementById('reveal');
   if (el) {
-    const KEY = { minds: 'red', rebel: 'pink', rules: 'lime', sheet: 'red', fold: 'blue', world: 'mint', creative: 'lime' };
+    const KEY = { minds: 'red', rebel: 'pink', sheet: 'red', fold: 'blue', creative: 'lime' };
     const paras = el.querySelectorAll('p').length ? [...el.querySelectorAll('p')] : [el];
     const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const word = (w) => {

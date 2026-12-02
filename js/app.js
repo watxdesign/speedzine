@@ -196,7 +196,7 @@ function renderStage() {
   const { sp, on, pages } = stageInfo();
   const P = ZR.panel(doc.paper), asp = P.w / P.h;
   const availW = Math.max(220, stageWrap.clientWidth - 64);
-  const maxH = clamp(innerHeight * 0.68, 360, 760);
+  const maxH = MOB.matches ? clamp(innerHeight * 0.38, 220, 480) : clamp(innerHeight * 0.68, 360, 760);
   const H = Math.floor(Math.min(maxH, availW / (pages.length * asp))), W = Math.floor(H * asp);
   dims = { W, H };
   let h = `<div class="surface" id="surface" style="width:${W * pages.length}px;height:${H}px;background:${doc.bg}">`;
@@ -237,6 +237,7 @@ function decorate(id) {
 function select(id, page) {
   sel.id = id; if (page !== undefined) sel.page = page;
   decorate(id); renderInspector(); renderStripSel();
+  if (MOB.matches) setSheet(!!id);
 }
 stageWrap.addEventListener('click', (e) => {
   if (view !== 'edit') return;
@@ -300,6 +301,7 @@ const endDrag = () => {
   if (!drag) return;
   const moved = drag.moved; drag = null;
   if (moved) { commit(); renderInspector(); scheduleThumbs(); }
+  if (MOB.matches && sheetOpen) keepStageVisible();
 };
 stageWrap.addEventListener('pointerup', endDrag);
 stageWrap.addEventListener('pointercancel', endDrag);
@@ -390,6 +392,22 @@ function splitPhoto(f) {
 
 /* ---------------- inspector ---------------- */
 const insp = $('#insp');
+/* mobile: the inspector becomes a bottom sheet so the page stays in view while you edit it */
+const MOB = matchMedia('(max-width:980px)');
+let sheetOpen = false;
+function keepStageVisible() {
+  const s = $('#surface'); if (!s || !MOB.matches) return;
+  const r = s.getBoundingClientRect(), topH = ($('.top')?.offsetHeight || 60) + 10;
+  const sheetTop = innerHeight - (sheetOpen ? insp.offsetHeight : 64);
+  if (r.top < topH || r.bottom > sheetTop) scrollBy({ top: r.top - topH, behavior: 'smooth' });
+}
+function setSheet(o, scroll) {
+  sheetOpen = !!o; insp.classList.toggle('open', sheetOpen);
+  insp.querySelector('.sgrab')?.setAttribute('aria-expanded', sheetOpen);
+  if (!sheetOpen) insp.scrollTop = 0;
+  if (scroll) setTimeout(keepStageVisible, 60);
+}
+new IntersectionObserver(([en]) => insp.classList.toggle('away', !en.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe($('#bench'));
 const range = (k, label, min, max, val, step = 1, unit = '') => `<div class="lbl"><span>${label}</span><output>${val}${unit}</output></div><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}">`;
 const SW_TEXT = ['#202020', '#ffffff', '#2350ff', '#7fa8f5', '#f2b8ea', '#dbe85a', '#8ed8b4'];
 const layoutIcon = (key) => `<svg viewBox="0 0 72 100">${ZR.layoutFrames(key, 4).slice(0, LAYOUTS[key].n).map(f => `<rect x="${f.x * .72 + 2}" y="${f.y + 2}" width="${f.w * .72 - 4}" height="${f.h - 4}" fill="currentColor" stroke="var(--panel)" stroke-width="2.5" ${f.rot ? `transform="rotate(${f.rot} ${(f.x + f.w / 2) * .72} ${f.y + f.h / 2})"` : ''}/>`).join('')}</svg>`;
@@ -466,7 +484,10 @@ function renderInspector() {
   } else {
     h += `<div class="empty"><b>Nothing selected</b>Click a photo, text or QR on the page to edit it. Drop photos straight onto the page from your desktop.</div>`;
   }
-  insp.innerHTML = h;
+  const where = on ? `Pages ${sp + 1}–${sp + 2}` : PAGE_NAMES[pi];
+  const what = fs ? (fs.it.type === 'image' ? 'Photo' : fs.it.type === 'text' ? 'Text' : 'QR code') : '';
+  const head = `<div class="shead"><button class="sgrab" data-act="sheet" aria-expanded="${sheetOpen}"><i aria-hidden="true"></i><span><small>${what ? where : 'Editing'}</small><b>${what || where}</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>${fs ? '' : `<div class="squick"><button class="btn sm" data-act="addPhoto">+ Photo</button><button class="btn sm ghost" data-act="addText">+ Text</button></div>`}</div>`;
+  insp.innerHTML = head + h;
 }
 function syncCover() {
   $$('#insp [data-role][data-rk="text"]').forEach(inp => { const it = roleItem(inp.dataset.role); if (it && document.activeElement !== inp) inp.value = it.text; });
@@ -503,6 +524,7 @@ insp.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, { sp, on } = stageInfo(), pg = doc.pages[sel.page], f = selected();
   const P = ZR.panel(doc.paper);
+  if (act === 'sheet') return setSheet(!sheetOpen, true);
   if (act === 'deselect') { sel.id = null; renderAll(); insp.querySelector('button')?.focus(); return; }
   if (act === 'addPhoto') return on ? pickFiles({ scope: 'page', page: sel.page }) : pickFiles({ scope: 'page', page: sel.page });
   if (act === 'addText') { const it = T({ text: 'Double-click to type', y: 40 + Math.random() * 10, size: 20, font: 'Barlow Condensed', bold: true }); pg.items.push(it); sel.id = it.id; }
@@ -529,6 +551,7 @@ insp.addEventListener('click', (e) => {
   else if (act === 'replace') return pickFiles({ replace: f.it.id }, false);
   else if (act === 'relayout') { if (f.L.scope === 'page') { f.it.auto = true; f.it.rot = 0; reflow(doc.pages[f.L.page]); } else Object.assign(f.it, { x: 0, y: 0, w: 100, h: 100, rot: 0 }); }
   commit(); renderAll();
+  if (MOB.matches && sel.id) setSheet(true);
 });
 
 /* font popover */
@@ -735,6 +758,7 @@ function layoutCoach() {
   let svg = '<svg>', tips = '';
   TIPS.forEach(([s, txt, dx, dy], i) => {
     const el = $(s); if (!el) return;
+    if (MOB.matches && s.startsWith('#insp')) return;
     const r = el.getBoundingClientRect(); if (!r.width) return;
     const tx = r.left - b.left + r.width / 2, ty = r.top - b.top + r.height / 2;
     const lx = clamp(tx + dx, 6, b.width - 220), ly = clamp(ty + dy, 6, b.height - 50);
