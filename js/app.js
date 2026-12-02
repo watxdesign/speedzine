@@ -727,7 +727,7 @@ const TIPS = [
   ['#surface', 'Drag, resize, rotate. Double-click text to type', 120, 60],
   ['#strip', 'Pages in reading order. Select a photo and choose Merge to stretch it across two pages', 160, -150],
   ['#insp .layouts', 'Layouts, photos, text and QR live here', -330, 60],
-  ['#publishBtn', 'Download the PDF or publish to the gallery', -260, -120]
+  ['#publishBtn', 'Download the PDF — publishing to the gallery is coming soon', -260, -120]
 ];
 function layoutCoach() {
   if (coach.hidden) return;

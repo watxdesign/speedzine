@@ -241,3 +241,8 @@ h3{font-weight:700}
 .stk:nth-child(1){animation-delay:.45s}.stk:nth-child(2){animation-delay:.55s}.stk:nth-child(3){animation-delay:.65s}.stk:nth-child(4){animation-delay:.75s}.stk:nth-child(5){animation-delay:.85s}
 @keyframes stkIn{from{opacity:0;transform:rotate(calc(var(--r,0deg) - 20deg)) scale(.6)}}
 @media (prefers-reduced-motion:reduce){.stk:hover,.stk.drag{transform:rotate(var(--r,0deg))}}
+
+/* Publish is parked until gallery moderation is decided */
+.btn.soonbtn[disabled]{opacity:1;pointer-events:auto;cursor:not-allowed;background:transparent;color:var(--mute);border:1.5px dashed var(--line);transform:none}
+.btn.soonbtn[disabled]:hover{background:transparent;color:var(--mute);border-color:var(--line);transform:none}
+.soon{display:inline-block;font:600 11px/1 var(--sans);padding:4px 8px;border-radius:999px;background:var(--lime);color:#121212;margin-left:2px}
