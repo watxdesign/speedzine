@@ -238,7 +238,8 @@ h3{font-weight:700}
 .stk:hover{transform:rotate(calc(var(--r,0deg) + 7deg)) scale(1.05)}
 .stk.drag{cursor:grabbing;transform:rotate(calc(var(--r,0deg) - 5deg)) scale(1.12);transition:transform .15s}
 .stk.drag svg{filter:drop-shadow(0 16px 18px rgba(0,0,0,.45))}
-.stk:nth-child(1){animation-delay:.45s}.stk:nth-child(2){animation-delay:.55s}.stk:nth-child(3){animation-delay:.65s}.stk:nth-child(4){animation-delay:.75s}.stk:nth-child(5){animation-delay:.85s}
+.stk:nth-child(1){animation-delay:.45s}.stk:nth-child(2){animation-delay:.55s}.stk:nth-child(3){animation-delay:.65s}.stk:nth-child(4){animation-delay:.75s}.stk:nth-child(5){animation-delay:.85s}.stk:nth-child(6){animation-delay:.95s}.stk:nth-child(7){animation-delay:1.05s}
+@media(max-width:900px){.stk[data-name="smile"]{top:84%!important;left:74%!important}}
 @keyframes stkIn{from{opacity:0;transform:rotate(calc(var(--r,0deg) - 20deg)) scale(.6)}}
 @media (prefers-reduced-motion:reduce){.stk:hover,.stk.drag{transform:rotate(var(--r,0deg))}}
 
