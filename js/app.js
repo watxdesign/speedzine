@@ -407,6 +407,10 @@ function setSheet(o, scroll) {
   if (!sheetOpen) insp.scrollTop = 0;
   if (scroll) setTimeout(keepStageVisible, 60);
 }
+/* mobile: the View switch (Edit / Folded zine / Print sheet) moves up into the bench header, where "How to use" was */
+const viewGrp = $('#viewSeg').closest('.grp'), viewHome = viewGrp.parentNode, viewNext = viewGrp.nextSibling;
+function placeView() { if (MOB.matches) $('.benchhead').append(viewGrp); else viewHome.insertBefore(viewGrp, viewNext); }
+MOB.addEventListener?.('change', placeView); placeView();
 new IntersectionObserver(([en]) => insp.classList.toggle('away', !en.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe($('#bench'));
 const range = (k, label, min, max, val, step = 1, unit = '') => `<div class="lbl"><span>${label}</span><output>${val}${unit}</output></div><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}">`;
 const SW_TEXT = ['#202020', '#ffffff', '#2350ff', '#7fa8f5', '#f2b8ea', '#dbe85a', '#8ed8b4'];
@@ -420,7 +424,7 @@ function renderInspector() {
   const fs = selected(), textOnly = !!(fs && fs.it.type === 'text');
   let h = '';
   if (!textOnly) {
-  h += `<div class="sec"><h4>${on ? `Pages ${sp + 1}–${sp + 2}` : PAGE_NAMES[pi]}</h4>
+  h += `<div class="sec"><h4 class="pgtitle">${on ? `Pages ${sp + 1}–${sp + 2}` : PAGE_NAMES[pi]}</h4>
     <div class="row"><button class="btn sm" data-act="addPhoto">+ Photos</button><button class="btn sm ghost" data-act="addText">+ Text</button><button class="btn sm ghost" data-act="addQR">+ QR</button></div>`;
   if (on) h += `<p class="note">One photo is merged across these two pages. Select it and choose Split to put it back on a single page.</p>`;
   else h += `<div class="lbl"><span>Layout</span></div><div class="layouts">${Object.keys(LAYOUTS).map(k => `<button data-act="layout" data-v="${k}" class="${pg.layout === k ? 'on' : ''}" aria-label="Layout ${k}" title="${LAYOUTS[k].max ? `Free collage · up to ${LAYOUTS[k].max} photos` : `${LAYOUTS[k].n} photo${LAYOUTS[k].n > 1 ? 's' : ''}`}">${layoutIcon(k)}</button>`).join('')}</div>
