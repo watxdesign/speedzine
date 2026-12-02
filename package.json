@@ -1,0 +1,13 @@
+{
+  "name": "speedzine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "speedZine — make a one-sheet, no-staple zine in 5 minutes.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^1.0.0"
+  }
+}

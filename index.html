@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeedZine — taste version</title>
+<meta name="description" content="Make a one-sheet, no-staple mini zine in your browser. Letter, A4 or A3. Print one page, cut once, fold.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 7C75 5 95 25 93 51C91 77 71 95 47 93C22 91 6 72 8 48C10 24 27 9 50 7Z' fill='%232350ff'/%3E%3Cpath transform='translate(3 2.5)' d='M33 28C45 27 57 27 68 28L50 47L63 47L35 74L44 54L31 54Z' fill='%23f2efe8' stroke='%23f2efe8' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Barlow+Condensed:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css?v=t1">
+<link rel="stylesheet" href="css/taste.css?v=t1">
+<script>try{const t=localStorage.getItem("sz-theme");if(t){document.documentElement.dataset.sz=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e5243b"/></marker>
+    <symbol id="spiky" viewBox="-50 -50 100 100"><path d="M0-48 6-22 22-42 16-16 42-24 22-6 48 2 22 8 40 28 14 18 18 44 4 22-4 48-8 22-24 42-18 16-44 24-22 6-48-2-22-8-38-28-14-16-18-42-4-22z" fill="currentColor"/></symbol>
+    <symbol id="cutterS" viewBox="0 0 120 30">
+      <path d="M84 9h26l9 6-35 6z" fill="#e6e9ec" stroke="#121212" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="2" y="6" width="84" height="18" rx="6" fill="#ffd23a" stroke="#121212" stroke-width="2"/>
+    </symbol>
+    <symbol id="cutter" viewBox="0 0 120 30">
+      <path d="M83 9.5h27l9 5.5-36 6z" fill="#e6e9ec" stroke="#121212" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M93 9.5l-3.2 10.4M101 9.5l-3.2 9.4M109 9.5l-3 8.6" stroke="#9aa1a7" stroke-width="1.2"/>
+      <path d="M86 11.5h22" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+      <rect x="2" y="6" width="84" height="18" rx="6" fill="#ffd23a" stroke="#121212" stroke-width="2"/>
+      <rect x="2" y="17" width="84" height="7" rx="3.5" fill="#121212" opacity=".14"/>
+      <path d="M12 10v10M17 10v10M22 10v10M27 10v10" stroke="#121212" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      <rect x="54" y="1.5" width="16" height="8" rx="2.5" fill="#121212"/><path d="M58 3.5v4M62 3.5v4M66 3.5v4" stroke="#fff" stroke-width="1" opacity=".6"/>
+      <rect x="80" y="6" width="6" height="18" rx="1.5" fill="#121212"/>
+    </symbol>
+    <symbol id="zmark" viewBox="0 0 100 100"><path d="M50 7C75 5 95 25 93 51C91 77 71 95 47 93C22 91 6 72 8 48C10 24 27 9 50 7Z" fill="#2350ff"/><path transform="translate(3 2.5)" d="M33 28C45 27 57 27 68 28L50 47L63 47L35 74L44 54L31 54Z" fill="#f2efe8" stroke="#f2efe8" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2" fill="#121212" opacity=".2"/></pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#top" aria-label="SpeedZine home"><span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#zmark" width="100" height="100"/></svg></span>speedZine</a>
+    <nav class="nav" aria-label="Main"><a href="#make">Make</a><a href="#how">How it works</a><a href="#fold">Fold guide</a><a href="#gallery">Gallery</a></nav>
+    <div class="topcta">
+      <button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch light / dark">
+        <span class="knob"><i data-lucide="sun" class="sun" aria-hidden="true"></i><i data-lucide="moon" class="moon" aria-hidden="true"></i></span>
+      </button>
+      <a class="btn sm ghost coffee" data-coffee href="https://ko-fi.com/watxdesign" target="_blank" rel="noopener"><i data-lucide="coffee" aria-hidden="true"></i><span>Buy me a coffee</span></a>
+      <a class="btn sm" href="#make">Start a zine</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="heroband">
+  <div class="hero wrap">
+    <div class="heroCopy">
+      <p class="label">Free zine maker</p>
+      <h1>Make your own <span class="hl red">zine</span> in <span class="hl lime">5 minutes</span></h1>
+      <p class="lede">Drop in photos, type anywhere, print one page. One cut down the middle and a few folds give you an 8-page zine — no staples, no glue, no account.</p>
+      <div class="cta"><a class="btn" href="#make">Start a zine <span aria-hidden="true">→</span></a><a class="btn ghost" href="#gallery">See the gallery</a></div>
+    </div>
+    <div class="stage3d" id="stage3d" aria-label="Animation: one printed sheet is folded, cut once and flattened into an 8-page zine. Drag to rotate.">
+      <svg class="deco" viewBox="0 0 500 510" aria-hidden="true">
+        <defs>
+          <filter id="shapeGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
+            <feColorMatrix in="noise" type="saturate" values="0" result="gray"/>
+            <feComponentTransfer in="gray" result="soft"><feFuncR type="linear" slope=".34" intercept=".78"/><feFuncG type="linear" slope=".34" intercept=".78"/><feFuncB type="linear" slope=".34" intercept=".78"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+            <feComposite in="soft" in2="SourceGraphic" operator="in" result="speck"/>
+            <feBlend in="SourceGraphic" in2="speck" mode="multiply"/>
+          </filter>
+        </defs>
+        <g filter="url(#shapeGrain)">
+          <circle cx="250" cy="255" r="200" fill="var(--red)"/>
+          <circle cx="250" cy="255" r="200" fill="url(#ht)"/>
+        </g>
+        <circle class="sh s5" cx="250" cy="255" r="236" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="0 11" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <div class="fold3d" id="fold3d" aria-hidden="true"></div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+    <div class="stickers" id="stickers" aria-hidden="true">
+      <div class="stk" data-name="anarchy" style="top:5%;right:3%;--r:-6deg;--s:1.15"><svg viewBox="0 0 200 200"><defs><filter id="sk1" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter><filter id="stkBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="stkSpray" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/></filter></defs><g filter="url(#sk1)" transform="rotate(-8 100 100)"><path d="M93.2 26.0Q101.0 17.0 108.8 26.0L119.2 38.0Q127.0 46.9 138.9 47.4L154.8 48.1Q166.7 48.6 164.5 60.3L161.6 75.9Q159.5 87.6 166.5 97.3L175.9 110.1Q182.9 119.7 172.4 125.3L158.4 132.8Q147.9 138.4 144.8 149.9L140.6 165.2Q137.4 176.7 126.5 172.0L111.9 165.7Q101.0 161.0 90.1 165.7L75.5 172.0Q64.6 176.7 61.4 165.2L57.2 149.9Q54.1 138.4 43.6 132.8L29.6 125.3Q19.1 119.7 26.1 110.1L35.5 97.3Q42.5 87.6 40.4 75.9L37.5 60.3Q35.3 48.6 47.2 48.1L63.1 47.4Q75.0 46.9 82.8 38.0Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M93.2 26.0Q101.0 17.0 108.8 26.0L119.2 38.0Q127.0 46.9 138.9 47.4L154.8 48.1Q166.7 48.6 164.5 60.3L161.6 75.9Q159.5 87.6 166.5 97.3L175.9 110.1Q182.9 119.7 172.4 125.3L158.4 132.8Q147.9 138.4 144.8 149.9L140.6 165.2Q137.4 176.7 126.5 172.0L111.9 165.7Q101.0 161.0 90.1 165.7L75.5 172.0Q64.6 176.7 61.4 165.2L57.2 149.9Q54.1 138.4 43.6 132.8L29.6 125.3Q19.1 119.7 26.1 110.1L35.5 97.3Q42.5 87.6 40.4 75.9L37.5 60.3Q35.3 48.6 47.2 48.1L63.1 47.4Q75.0 46.9 82.8 38.0Z" fill="#ffd23a"/><g transform="translate(103 101) scale(.8) translate(-103 -101)"><g filter="url(#stkBlur)" opacity=".28" fill="none" stroke="#121212" stroke-width="14" stroke-linecap="round"><circle cx="103" cy="100" r="48"/><path d="M58 147L122.5 40"/><path d="M120.5 47L130 160"/><path d="M30 109.7L170 107"/></g><g filter="url(#stkSpray)" fill="none" stroke="#121212" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="8.6"><circle cx="103" cy="100" r="48"/><path d="M58 147L122.5 40"/><path d="M120.5 47L130 160"/><path d="M30 109.7L170 107"/></g><g stroke-width="3.2"><path d="M31 112V121M33.5 113V118M168 110V120M130 160V168"/></g></g><g fill="#121212"><circle cx="176" cy="104" r="1.4"/><circle cx="179" cy="110" r="1"/><circle cx="174" cy="99" r="0.9"/><circle cx="181" cy="106" r="0.8"/><circle cx="128" cy="30" r="1.2"/><circle cx="134" cy="34" r="0.9"/><circle cx="119" cy="28" r="0.8"/><circle cx="25" cy="104" r="1"/><circle cx="22" cy="110" r="0.8"/><circle cx="152" cy="126" r="1"/><circle cx="70" cy="150" r="0.9"/><circle cx="140" cy="170" r="1"/><circle cx="60" cy="70" r="0.7"/><circle cx="146" cy="88" r="0.8"/><circle cx="31" cy="122.5" r="2.2"/><circle cx="168" cy="121.5" r="2.2"/><circle cx="130" cy="169.5" r="2"/></g></g></g></svg></div>
+      <div class="stk" data-name="diy" style="top:9%;left:46%;--r:8deg;--s:.95"><svg viewBox="0 0 200 200"><defs><filter id="sk2" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter></defs><g filter="url(#sk2)" transform="rotate(6 100 100)"><path d="M40 46H160Q178 46 178 64V118Q178 136 160 136H94L62 164L70 136H40Q22 136 22 118V64Q22 46 40 46Z" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M40 46H160Q178 46 178 64V118Q178 136 160 136H94L62 164L70 136H40Q22 136 22 118V64Q22 46 40 46Z" fill="#86b0ff" stroke="#121212" stroke-width="5" stroke-linejoin="round"/><text x="100" y="110" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="48" fill="#121212" letter-spacing="-1">DIY!</text></g></svg></div>
+      <div class="stk" data-name="heart" style="bottom:24%;left:3%;--r:-10deg;--s:.9"><svg viewBox="0 0 200 200"><defs><filter id="sk3" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter></defs><g filter="url(#sk3)" transform="rotate(7 100 100)"><path d="M100 164C40 122 26 92 34 68C42 44 74 38 100 64C126 38 158 44 166 68C174 92 160 122 100 164Z" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M100 164C40 122 26 92 34 68C42 44 74 38 100 64C126 38 158 44 166 68C174 92 160 122 100 164Z" fill="#ff9ec4" stroke="#121212" stroke-width="5" stroke-linejoin="round"/><path d="M56 72C60 62 70 58 78 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></div>
+      <div class="stk" data-name="camera" style="bottom:21%;left:50%;--r:7deg;--s:1"><svg viewBox="0 0 200 200"><defs><filter id="sk4" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter></defs><g filter="url(#sk4)" transform="rotate(-6 100 100)"><g fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"><rect x="28" y="58" width="144" height="100" rx="24"/><rect x="70" y="42" width="48" height="24" rx="7"/></g><rect x="70" y="42" width="48" height="24" rx="7" fill="#2350ff" stroke="#121212" stroke-width="5"/><rect x="28" y="58" width="144" height="100" rx="24" fill="#2350ff" stroke="#121212" stroke-width="5"/><circle cx="100" cy="108" r="34" fill="#f2efe8" stroke="#121212" stroke-width="5"/><circle cx="100" cy="108" r="17" fill="#121212"/><circle cx="93" cy="101" r="5" fill="#fff"/><rect x="134" y="70" width="24" height="13" rx="4" fill="#ffd23a" stroke="#121212" stroke-width="3.5"/></g></svg></div>
+      <div class="stk" data-name="logo" style="top:50%;right:4%;--r:9deg;--s:.9"><svg viewBox="0 0 200 200"><defs><filter id="sk5" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter></defs><g filter="url(#sk5)" transform="translate(14 14) scale(1.72)"><path d="M50 7C75 5 95 25 93 51C91 77 71 95 47 93C22 91 6 72 8 48C10 24 27 9 50 7Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M50 7C75 5 95 25 93 51C91 77 71 95 47 93C22 91 6 72 8 48C10 24 27 9 50 7Z" fill="#19a974"/><path transform="translate(3 2.5)" d="M33 28C45 27 57 27 68 28L50 47L63 47L35 74L44 54L31 54Z" fill="#f2efe8" stroke="#f2efe8" stroke-width="5" stroke-linejoin="round"/></g></svg></div>
+    </div>
+  <div class="marq" role="region" aria-label="Highlights"><div class="mtrack">
+    <ul class="feats">
+      <li><span class="ico red"><i data-lucide="timer"></i></span>Your zine in 5 minutes</li>
+      <li><span class="ico lime"><i data-lucide="pen-tool"></i></span>Creative freedom</li>
+      <li><span class="ico blue"><i data-lucide="layout-grid"></i></span>Different layouts</li>
+      <li><span class="ico mint"><i data-lucide="type"></i></span>Google Fonts compatible</li>
+      <li aria-hidden="true"><span class="ico red"><i data-lucide="timer"></i></span>Your zine in 5 minutes</li>
+      <li aria-hidden="true"><span class="ico lime"><i data-lucide="pen-tool"></i></span>Creative freedom</li>
+      <li aria-hidden="true"><span class="ico blue"><i data-lucide="layout-grid"></i></span>Different layouts</li>
+      <li aria-hidden="true"><span class="ico mint"><i data-lucide="type"></i></span>Google Fonts compatible</li>
+    </ul>
+    <ul class="feats" aria-hidden="true">
+      <li><span class="ico red"><i data-lucide="timer"></i></span>Your zine in 5 minutes</li>
+      <li><span class="ico lime"><i data-lucide="pen-tool"></i></span>Creative freedom</li>
+      <li><span class="ico blue"><i data-lucide="layout-grid"></i></span>Different layouts</li>
+      <li><span class="ico mint"><i data-lucide="type"></i></span>Google Fonts compatible</li>
+      <li><span class="ico red"><i data-lucide="timer"></i></span>Your zine in 5 minutes</li>
+      <li><span class="ico lime"><i data-lucide="pen-tool"></i></span>Creative freedom</li>
+      <li><span class="ico blue"><i data-lucide="layout-grid"></i></span>Different layouts</li>
+      <li><span class="ico mint"><i data-lucide="type"></i></span>Google Fonts compatible</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="band wrap statement screen">
+  <p class="label">Why one sheet</p>
+  <div class="reveal" id="reveal">
+    <p>Fanzines allow us to open our minds and express our <span class="kp" data-c="blue">emotions</span>. They give us the freedom to be rebellious, challenge the rules of the game and show that alternative realities are possible within the <span class="kp" data-c="lime">underground world of design and ideas</span>.</p>
+    <p>Create your own. Print a single sheet of paper at home, cut it, fold it, and just like that, you have a <span class="kp" data-c="pink">little book</span> in your hands — a manifesto to change the world, or perhaps a beautiful keepsake from your latest adventure.</p>
+    <p>Be creative. Trust your instincts. Dare to rebel. Break the rules.</p>
+  </div>
+</section>
+
+<section class="band benchband screen" id="make"><div class="wrap">
+  <div class="benchhead">
+    <div><p class="label">The workbench</p><h2>Make your zine</h2><p class="lede">Your photos never leave this tab unless you choose to publish.</p></div>
+    <button class="btn sm ghost" id="coachBtn" aria-pressed="false"><span aria-hidden="true">?</span> How to use</button>
+  </div>
+  <div class="bench" id="bench">
+    <div class="bmain">
+      <div class="tbar">
+        <div class="grp"><b>Paper</b><div class="seg" id="paperSeg"></div></div>
+        <div class="grp"><b>Background</b><span id="bgSw" class="grp"></span><input type="color" id="bgPick" aria-label="Custom background colour"></div>
+        <div class="grp"><b>View</b><div class="seg" id="viewSeg"></div></div>
+        <span class="spacer"></span>
+      </div>
+      <div class="stagewrap" id="stageWrap"></div>
+      <div class="strip" id="strip" aria-label="Pages"></div>
+      <div class="tbar" style="border-top:1px solid var(--line);border-bottom:0">
+        <button class="btn sm" id="pdfBtn">PDF <span aria-hidden="true">↓</span></button>
+        <button class="btn sm ghost" id="pngBtn">PNG <span aria-hidden="true">↓</span></button>
+        <button class="btn sm ghost" id="printBtn"><i data-lucide="printer" aria-hidden="true"></i>Print</button>
+        <label class="tgl" style="min-height:36px"><input type="checkbox" id="guidesChk" checked> Print fold &amp; cut guides</label>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" id="resetBtn">Start over</button>
+        <button class="btn sm rust" id="publishBtn">Publish <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <aside class="insp" id="insp" aria-label="Inspector"></aside>
+    <div class="coach" id="coach" hidden></div>
+  </div>
+</div></section>
+
+<section class="band wrap screen" id="how">
+  <p class="label">How it works</p>
+  <h2>Design. Print. Cut. Fold.</h2>
+  <p class="lede">Three moves between an idea and a zine in somebody’s pocket.</p>
+  <div class="steps">
+    <article class="step c-red">
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        <rect x="60" y="8" width="96" height="134" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="70" y="18" width="76" height="52" rx="2" fill="var(--red)"/><path d="M70 70 94 44 112 62 124 50 146 70z" fill="var(--blue)"/>
+        <rect x="70" y="80" width="76" height="8" rx="2" fill="currentColor"/><rect x="70" y="94" width="54" height="5" rx="2" fill="currentColor" opacity=".5"/><rect x="70" y="104" width="62" height="5" rx="2" fill="currentColor" opacity=".5"/>
+        <circle cx="132" cy="124" r="9" fill="var(--lime)"/>
+        <path d="M14 104l11 28 5-11 11-5z" fill="currentColor"/>
+      </svg>
+      <span class="num"><i>01</i> / 03</span><h3>Design</h3><p>Pick a layout per page, drop up to 4 photos, write anywhere. Tune brightness and contrast, add a QR code.</p>
+    </article>
+    <article class="step c-blue">
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        <rect x="40" y="50" width="140" height="54" rx="10" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="62" y="14" width="96" height="36" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="62" y="90" width="96" height="54" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="63" y="91" width="23" height="26" fill="var(--pink)"/><rect x="110" y="118" width="24" height="25" fill="var(--lime)"/><rect x="134" y="91" width="23" height="26" fill="var(--blue)"/>
+        <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"><path d="M86 90v54M110 90v54M134 90v54M62 117h96"/></g>
+        <path d="M86 117h48" stroke="var(--red)" stroke-width="3.5"/><circle cx="160" cy="68" r="5" fill="var(--mint)"/>
+      </svg>
+      <span class="num"><i>02</i> / 03</span><h3>Print</h3><p>Everything lands on one sheet, already flipped and in order. Print at actual size on Letter, A4 or A3.</p>
+    </article>
+    <article class="step c-lime">
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        <rect x="10" y="98" width="200" height="46" rx="7" fill="var(--mint)" stroke="currentColor" stroke-width="2"/>
+        <g stroke="#fff" stroke-width="1" opacity=".7"><path d="M10 113h200M10 128h200M40 98v46M70 98v46M100 98v46M130 98v46M160 98v46M190 98v46"/></g>
+        <ellipse cx="112" cy="128" rx="54" ry="6" fill="#121212" opacity=".18"/>
+        <path d="M64 32 110 23 110 126 64 133z" fill="var(--pink)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M110 23 160 32 160 133 110 126z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="136" cy="62" r="13" fill="var(--red)"/>
+        <path d="M110 104q16-16 30-8t20-4v41l-50-7z" fill="var(--blue)"/>
+        <path d="M110 23 160 32 160 133 110 126z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M64 82.5 110 74.5 160 82.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M87 78.5 110 74.5 133 78.5" fill="none" stroke="var(--red)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M110 23v103" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M34 54C38 30 52 20 62 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="0 7" stroke-linecap="round" marker-end="url(#ah)"/>
+        <use href="#spiky" x="168" y="8" width="34" height="34" style="color:var(--red)"/>
+        <use href="#cutterS" width="64" height="16" transform="translate(150 132) rotate(-16)"/>
+      </svg>
+      <span class="num"><i>03</i> / 03</span><h3>Fold</h3><p>Fold, make a single cut in the middle, push the ends together and flatten. That’s the whole binding.</p>
+    </article>
+  </div>
+</section>
+
+
+
+<section class="band wrap screen" id="fold">
+  <p class="label">Fold guide</p>
+  <h2>How to fold it</h2>
+  <p class="lede">The whole trick lives on one sheet. Here’s what’s where, and the six moves that turn it into a booklet.</p>
+  <figure class="mapfig">
+      <svg viewBox="0 0 1150 660" role="img" aria-label="Map of the printed sheet: top row upside down holds pages 7, 6, 5, 4; bottom row holds back cover, front cover, page 2, page 3. Cut only along the middle of the two centre panels.">
+        <g fill="var(--paper)" stroke="currentColor" stroke-width="4">
+          <rect x="170" y="130" width="760" height="400"/>
+        </g>
+        <rect x="360" y="330" width="190" height="200" fill="var(--rust)" opacity=".22"/>
+        <rect x="550" y="330" width="380" height="200" fill="var(--sky)" opacity=".22"/>
+        <rect x="550" y="130" width="380" height="200" fill="var(--lilac)" opacity=".4"/>
+        <g stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 8" opacity=".7"><path d="M360 130v400M550 130v400M740 130v400M170 330h190M740 330h190"/></g>
+        <path d="M360 330h380" stroke="#e5243b" stroke-width="6"/>
+        <g class="svgd" text-anchor="middle">
+          <text transform="translate(265 230) rotate(180)" dy="18">7</text>
+          <text transform="translate(455 230) rotate(180)" dy="18">6</text>
+          <text transform="translate(645 230) rotate(180)" dy="18">5</text>
+          <text transform="translate(835 230) rotate(180)" dy="18">4</text>
+          <text x="265" y="448">8</text><text x="455" y="448">1</text><text x="645" y="448">2</text><text x="835" y="448">3</text>
+        </g>
+        <g class="svgt" text-anchor="middle" style="font-size:15px"><text x="265" y="480">BACK</text><text x="455" y="480">FRONT</text></g>
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="0 10" stroke-linecap="round" marker-end="url(#ah)">
+          <path d="M200 96 C 230 110, 250 130, 252 170"/>
+          <path d="M120 560 C 150 520, 190 500, 230 470"/>
+          <path d="M440 610 C 452 580, 456 560, 455 500"/>
+          <path d="M950 296 C 880 296, 810 310, 748 328"/>
+          <path d="M950 92 C 880 92, 780 120, 744 165"/>
+          <path d="M960 585 C 950 560, 880 545, 845 520"/>
+          <path d="M600 70 C 620 100, 640 120, 650 150"/>
+        </g>
+        <g class="svgt">
+          <text x="30" y="55">Top row prints upside down</text><text x="30" y="78" style="font-size:15px;opacity:.7">That's on purpose — it flips when you fold.</text>
+          <text x="20" y="590">Back cover</text>
+          <text x="330" y="638">Front cover: title, description, author</text>
+          <text x="960" y="285" style="fill:var(--cut-ink)">Cut only here</text><text x="960" y="306" style="font-size:15px;opacity:.7">middle two panels</text>
+          <text x="960" y="95">Fold lines</text><text x="960" y="116" style="font-size:15px;opacity:.7">crease, don't cut</text>
+          <text x="840" y="606">Spread 2–3:</text><text x="840" y="628">one photo across</text>
+          <text x="560" y="55">Centre spread 4–5</text>
+        </g>
+      </svg>
+  </figure>
+  <div class="caps">
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="20" y="20" width="200" height="110" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><path d="M20 75h200" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M200 30 C 236 50, 236 100, 200 120" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round" marker-end="url(#ahr)"/></svg></div><div><span class="num"><i>01</i> / 06</span><h3>Fold long way</h3><p>Print side up. Fold top edge down to the bottom edge. Crease hard, then unfold.</p></div></article>
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="20" y="20" width="200" height="110" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><path d="M70 20v110M120 20v110M170 20v110M20 75h200" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M30 10 C 70 -4, 100 0, 116 14" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round" marker-end="url(#ahr)"/><path d="M210 10 C 170 -4, 140 0, 124 14" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round" marker-end="url(#ahr)"/></svg></div><div><span class="num"><i>02</i> / 06</span><h3>Fold into quarters</h3><p>Fold in half the short way, then each half back to the middle. Unfold — you'll see 8 boxes.</p></div></article>
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="20" y="20" width="200" height="110" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><path d="M70 20v110M120 20v110M170 20v110M20 75h200" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" opacity=".7"/><rect x="64" y="79" width="114" height="12" rx="2" fill="var(--blue)" stroke="#121212" stroke-width="1.5"/><path d="M72 79v5M80 79v3M88 79v5M96 79v3M104 79v5M112 79v3M120 79v5M128 79v3M136 79v5M144 79v3M152 79v5M160 79v3M168 79v5" stroke="#121212" stroke-width="1.2"/><path d="M70 75h80" stroke="#e5243b" stroke-width="4" stroke-linecap="round"/><path d="M150 75h20" stroke="#e5243b" stroke-width="2.5" stroke-dasharray="3 4"/><use href="#cutter" width="90" height="22.5" transform="translate(150 74.5) rotate(150) translate(-89.25 -11.25)"/></svg></div><div><span class="num"><i>03</i> / 06</span><h3>Cut once</h3><p>Open the sheet flat on a cutting mat. With a craft knife and a ruler, cut along the centre line — only through the two middle boxes.</p></div></article>
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="20" y="52" width="200" height="50" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><path d="M70 52v50M120 52v50M170 52v50" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M70 52h100" stroke="#e5243b" stroke-width="4"/><path d="M4 77h22M236 77h-22" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round" marker-end="url(#ahr)"/></svg></div><div><span class="num"><i>04</i> / 06</span><h3>Fold long way again</h3><p>Open up, fold the long way so the cut sits on the top edge. Hold both ends.</p></div></article>
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M120 20 60 75 120 130 180 75z" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><path d="M120 20v110M60 75h120" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="M20 75 C 30 60, 40 60, 52 70" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round" marker-end="url(#ahr)"/><path d="M220 75 C 210 60, 200 60, 188 70" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round" marker-end="url(#ahr)"/></svg></div><div><span class="num"><i>05</i> / 06</span><h3>Push the ends in</h3><p>Push both ends toward the centre. The cut opens into a diamond, then a plus shape.</p></div></article>
+      <article class="cap"><div class="frame"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M86 20 120 14 120 136 86 142z" fill="var(--lilac)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M120 14 166 20 166 142 120 136z" fill="var(--paper)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><text class="svgd" x="143" y="98" text-anchor="middle" style="font-size:44px">1</text><use href="#spiky" x="176" y="6" width="56" height="56" style="color:var(--sky)"/><path d="M40 40 C 50 70, 64 80, 82 82" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="0 7" stroke-linecap="round" marker-end="url(#ah)"/><text class="svgt" x="8" y="32" style="font-size:14px">spine</text></svg></div><div><span class="num"><i>06</i> / 06</span><h3>Flatten. Tada!</h3><p>Wrap the pages around so the front cover faces out. Crease the spine. Done — go share it.</p></div></article>
+  </div>
+  <div class="tips">
+    <div><span class="ico red"><i data-lucide="printer" aria-hidden="true"></i></span><h3>Print at 100%</h3><p>Choose “Actual size”, not “Fit to page”, or the folds won’t land on the boxes.</p></div>
+    <div><span class="ico blue"><i data-lucide="square-dashed" aria-hidden="true"></i></span><h3>Mind the edge</h3><p>Most printers skip the last 3–5 mm. Keep words inside the dashed safe line in the editor.</p></div>
+    <div><span class="ico lime"><i data-lucide="layers" aria-hidden="true"></i></span><h3>Paper weight</h3><p>80–120 gsm folds clean. Thicker card cracks at the creases.</p></div>
+    <div><span class="ico mint"><i data-lucide="copy" aria-hidden="true"></i></span><h3>Make a stack</h3><p>Print one, photocopy twenty. Copier grain is part of the look.</p></div>
+  </div>
+</section>
+
+<section class="band gband screen" id="gallery"><div class="wrap">
+  <div class="gtools">
+    <div><p class="label">Gallery</p><h2>Zines people published</h2><p class="lede">Open one to flip through it or see the full printed sheet.</p></div>
+    <a class="btn" href="#make">Make yours <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="banner" id="gBanner" hidden></div>
+  <div class="ggrid" id="ggrid"></div>
+</div></section>
+
+<section class="band wrap" data-coffee-band>
+  <div class="cband">
+    <svg class="cup" viewBox="0 0 120 120" aria-hidden="true"><use href="#spiky" x="0" y="0" width="120" height="120" style="color:var(--lime)"/><path d="M30 50h48v18a20 20 0 0 1-20 20h-8a20 20 0 0 1-20-20z" fill="#fff" stroke="#121212" stroke-width="4"/><path d="M78 54h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#121212" stroke-width="4"/><path d="M46 28c0 6 6 6 6 12M58 28c0 6 6 6 6 12" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><p class="label">Support</p><h2>Free forever, fuelled by coffee</h2><p>No ads, no accounts, no tracking. If SpeedZine saved you an afternoon with a ruler and scissors, you can buy me a coffee.</p></div>
+    <a class="btn coffee" data-coffee href="https://ko-fi.com/watxdesign" target="_blank" rel="noopener"><i data-lucide="coffee" aria-hidden="true"></i><span>Buy me a coffee</span></a>
+  </div>
+</section>
+
+<section class="band wrap final">
+  <h2>Let’s make <span class="hl blue">something</span> to fold</h2>
+  <div class="cta" style="justify-content:center"><a class="btn" href="#make">Start a zine <span aria-hidden="true">→</span></a><a class="btn ghost" href="#fold">Read the fold guide</a></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap footin">
+  <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#zmark" width="100" height="100"/></svg></span>speedZine</a>
+  <nav aria-label="Footer"><a href="#make">Make</a><a href="#how">How it works</a><a href="#fold">Fold guide</a><a href="#gallery">Gallery</a><a data-coffee href="https://ko-fi.com/watxdesign" target="_blank" rel="noopener">Buy me a coffee</a></nav>
+  <p>Runs in your browser. Photos stay in this tab unless you publish.</p>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" id="mbox"></div></div>
+<div class="fpop" id="fpop" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="fileIn" class="filein" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+<div id="printArea"></div>
+
+<script src="js/config.js?v=t1"></script>
+<script src="js/qr.js?v=t1"></script>
+<script src="js/art.js?v=t1"></script>
+<script src="js/render.js?v=t1"></script>
+<script src="js/foldanim.js?v=t1"></script>
+<script src="js/app.js?v=t1"></script>
+<script src="js/site.js?v=t1"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>{try{lucide.createIcons({attrs:{'stroke-width':2.2}})}catch(e){}}</script>
+</body>
+</html>
