@@ -68,7 +68,7 @@ function newDoc() {
     spreads: { 1: { on: false, items: [] }, 3: { on: false, items: [] }, 5: { on: false, items: [] } } };
   d.pages[0].items = [
     T({ role: 'title', text: 'My zine', x: 6, y: 6, w: 88, size: 62, font: 'Anton', upper: true, lh: 0.95 }),
-    T({ role: 'desc', text: 'Issue #01 — photos, scraps and loud thoughts', x: 6, y: 74, w: 72, size: 13, font: 'Barlow Condensed', bold: true, lh: 1.1 }),
+    T({ role: 'desc', text: 'Your description here — photos, scraps and loud thoughts', x: 6, y: 74, w: 72, size: 13, font: 'Barlow Condensed', bold: true, lh: 1.1 }),
     T({ role: 'author', text: 'by you', x: 6, y: 89, w: 70, size: 11, font: 'Barlow Condensed', upper: true, bold: true })];
   d.pages[7].items = [T({ text: 'Made with SpeedZine', x: 10, y: 88, w: 80, size: 9, font: 'Barlow Condensed', bold: true, upper: true, align: 'center' })];
   d.pages.forEach((p, i) => { if (i > 0 && i < 7) p.layout = ['1', '2v', '1m', '4g', '3t', '1'][i - 1]; });
