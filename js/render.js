@@ -20,6 +20,7 @@
 
   // Layout presets: frames in % [x,y,w,h,rot]
   const LAYOUTS = {
+    '0': { n: 0, none: true, f: [] }, // no photo: text-only page
     '1': { n: 1, f: [[0, 0, 100, 100]] },
     '1m': { n: 1, f: [[9, 7, 82, 62]] },
     '2v': { n: 2, f: [[0, 0, 100, 50], [0, 50, 100, 50]] },

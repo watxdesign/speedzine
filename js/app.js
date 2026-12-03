@@ -157,7 +157,7 @@ async function addImages(files, target) {
         const id = await loadImg(f); const it = IMG({ img: id }); insertImage(pg.items, it); lastId = it.id;
       }
       const n = pg.items.filter(i => i.type === 'image').length;
-      if (!LAYOUTS[pg.layout].max && LAYOUTS[pg.layout].n < n) pg.layout = n === 2 ? '2v' : n === 3 ? '3t' : '4g';
+      if (!LAYOUTS[pg.layout].max && LAYOUTS[pg.layout].n < n) pg.layout = n === 1 ? '1' : n === 2 ? '2v' : n === 3 ? '3t' : '4g';
       reflow(pg); sel.id = lastId; sel.page = target.page;
     }
     hideToast();
@@ -385,7 +385,7 @@ function placeOnPage(pi, it) {
   if (pg.items.filter(i => i.type === 'image').length >= maxImgs(pg)) return false;
   Object.assign(it, { rot: 0, auto: true }); insertImage(pg.items, it);
   const n = pg.items.filter(i => i.type === 'image').length;
-  if (!LAYOUTS[pg.layout].max && LAYOUTS[pg.layout].n < n) pg.layout = n === 2 ? '2v' : n === 3 ? '3t' : '4g';
+  if (!LAYOUTS[pg.layout].max && LAYOUTS[pg.layout].n < n) pg.layout = n === 1 ? '1' : n === 2 ? '2v' : n === 3 ? '3t' : '4g';
   reflow(pg); return true;
 }
 function mergePhoto(f) {
@@ -435,7 +435,7 @@ MOB.addEventListener?.('change', placeView); placeView();
 new IntersectionObserver(([en]) => insp.classList.toggle('away', !en.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe($('#bench'));
 const range = (k, label, min, max, val, step = 1, unit = '') => `<div class="lbl"><span>${label}</span><output>${val}${unit}</output></div><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}">`;
 const SW_TEXT = ['#202020', '#ffffff', '#2350ff', '#7fa8f5', '#f2b8ea', '#dbe85a', '#8ed8b4'];
-const layoutIcon = (key) => `<svg viewBox="0 0 72 100">${ZR.layoutFrames(key, 4).slice(0, LAYOUTS[key].n).map(f => `<rect x="${f.x * .72 + 2}" y="${f.y + 2}" width="${f.w * .72 - 4}" height="${f.h - 4}" fill="currentColor" stroke="var(--panel)" stroke-width="2.5" ${f.rot ? `transform="rotate(${f.rot} ${(f.x + f.w / 2) * .72} ${f.y + f.h / 2})"` : ''}/>`).join('')}</svg>`;
+const layoutIcon = (key) => LAYOUTS[key].none ? `<svg viewBox="0 0 72 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><mask id="lyNoPh"><rect width="72" height="100" fill="#fff" stroke="none"/><path d="M8 22 64 78" stroke="#000" stroke-width="13"/></mask><g mask="url(#lyNoPh)"><rect x="14" y="30" width="44" height="40" rx="5"/><circle cx="27" cy="43" r="4.5"/><path d="M58 60 46 49 18 70"/></g><path d="M8 22 64 78"/></svg>` : `<svg viewBox="0 0 72 100">${ZR.layoutFrames(key, 4).slice(0, LAYOUTS[key].n).map(f => `<rect x="${f.x * .72 + 2}" y="${f.y + 2}" width="${f.w * .72 - 4}" height="${f.h - 4}" fill="currentColor" stroke="var(--panel)" stroke-width="2.5" ${f.rot ? `transform="rotate(${f.rot} ${(f.x + f.w / 2) * .72} ${f.y + f.h / 2})"` : ''}/>`).join('')}</svg>`;
 function fontBtn(target, font) { return `<button class="fpbtn" data-act="font" data-target="${target}" style="font-family:'${esc(font)}',sans-serif"><span>${esc(font)}</span><span>Google Fonts ▾</span></button>`; }
 function roleItem(role) { return doc.pages[0].items.find(i => i.role === role); }
 function renderInspector() {
@@ -448,7 +448,7 @@ function renderInspector() {
   h += `<div class="sec"><h4 class="pgtitle">${on ? `Pages ${sp + 1}–${sp + 2}` : PAGE_NAMES[pi]}</h4>
     <div class="row"><button class="btn sm" data-act="addPhoto">+ Photos</button><button class="btn sm ghost" data-act="addText">+ Text</button><button class="btn sm ghost" data-act="addQR">+ QR</button></div>`;
   if (on) h += `<p class="note">One photo is merged across these two pages. Select it and choose Split to put it back on a single page.</p>`;
-  else h += `<div class="lbl"><span>Layout</span></div><div class="layouts">${Object.keys(LAYOUTS).map(k => `<button data-act="layout" data-v="${k}" class="${pg.layout === k ? 'on' : ''}" aria-label="Layout ${k}" title="${LAYOUTS[k].max ? `Free collage · up to ${LAYOUTS[k].max} photos` : `${LAYOUTS[k].n} photo${LAYOUTS[k].n > 1 ? 's' : ''}`}">${layoutIcon(k)}</button>`).join('')}</div>
+  else h += `<div class="lbl"><span>Layout</span></div><div class="layouts">${Object.keys(LAYOUTS).map(k => `<button data-act="layout" data-v="${k}" class="${pg.layout === k ? 'on' : ''}" aria-label="${LAYOUTS[k].none ? 'No photo' : 'Layout ' + k}" title="${LAYOUTS[k].none ? 'No photo · text only' : LAYOUTS[k].max ? `Free collage · up to ${LAYOUTS[k].max} photos` : `${LAYOUTS[k].n} photo${LAYOUTS[k].n > 1 ? 's' : ''}`}">${layoutIcon(k)}</button>`).join('')}</div>
     ${pg.layout === '4c' ? `<div class="collageAdd"><button class="btn sm" data-act="addPhoto" ${nImg >= maxImgs(pg) ? 'disabled' : ''}>+ Add photos to the collage</button><p class="note">Add as many as you like, up to ${maxImgs(pg)} on this page.</p></div>` : ''}
     ${range('gap', 'Gutter', 0, 12, pg.gap, 1, '%')}<p class="note">${pg.layout === '4c' ? 'Free collage: up to 10 photos, drag them anywhere.' : 'Picking a layout snaps this page\'s photos back into place. The last one is a free collage for up to 10 photos.'}</p>`;
   h += '</div>';
@@ -554,6 +554,7 @@ insp.addEventListener('click', (e) => {
   if (act === 'addPhoto') return on ? pickFiles({ scope: 'page', page: sel.page }) : pickFiles({ scope: 'page', page: sel.page });
   if (act === 'addText') { const it = T({ text: 'Double-click to type', y: 40 + Math.random() * 10, size: 20, font: 'Barlow Condensed', bold: true }); pg.items.push(it); sel.id = it.id; }
   else if (act === 'addQR') { const w = 34; const it = { id: uid(), type: 'qr', url: 'https://', x: 60, y: 100 - 6 - w * P.w / P.h, w, fg: '#121212', bgc: '#ffffff', rot: 0 }; pg.items.push(it); sel.id = it.id; commit(); renderAll(); setTimeout(() => { const u = $('#insp [data-k="url"]'); u?.focus(); u?.select(); }, 30); return; }
+  else if (act === 'layout' && LAYOUTS[b.dataset.v].none) { const n = pg.items.filter(i => i.type === 'image').length; pg.layout = b.dataset.v; pg.items = pg.items.filter(i => i.type !== 'image'); if (sel.id && !pg.items.some(i => i.id === sel.id)) sel.id = null; if (n) toast(`Removed ${n} photo${n > 1 ? 's' : ''} from this page — Undo brings ${n > 1 ? 'them' : 'it'} back`, 4000); }
   else if (act === 'layout') { pg.layout = b.dataset.v; reflow(pg, true); const n = pg.items.filter(i => i.type === 'image').length; if (n > maxImgs(pg)) toast(`This layout fits ${LAYOUTS[pg.layout].n} — the other ${n - LAYOUTS[pg.layout].n} photos stay where they are`, 4000); }
   else if (act === 'font') return openFontPop(b);
   else if (act === 'hideRole') { const it = roleItem(b.dataset.role); if (!it) return; it.hidden = !it.hidden; if (it.hidden && sel.id === it.id) sel.id = null; }
@@ -797,7 +798,7 @@ function layoutCoach() {
 }
 $('#coachBtn').addEventListener('click', () => {
   coach.hidden = !coach.hidden; $('#coachBtn').setAttribute('aria-pressed', !coach.hidden);
-  $('#coachBtn').textContent = coach.hidden ? '? How to use' : '× Hide tips';
+  $('#coachBtn').textContent = coach.hidden ? 'How to use?' : 'Hide tips ×';
   if (view !== 'edit' && !coach.hidden) setView('edit');
   layoutCoach();
 });
