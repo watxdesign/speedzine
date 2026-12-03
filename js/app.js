@@ -9,6 +9,26 @@ const { PAPERS, LAYOUTS, PAGE_NAMES, spreadOf, SHEET } = ZR;
 const API = '/api/zines';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------------- metrics ----------------
+   Vercel Hobby has no custom events, so milestones are logged as visits to pages that don't exist.
+   They show up in Vercel → Analytics → Pages as /completed, /print, /pdf and /png. */
+function metric(path) { try { window.va && window.va('pageview', { route: path, path }); } catch (e) { /* never break the app */ } }
+let sentCompleted = false;
+function allPhotosIn() {
+  for (let p = 0; p < 8; p++) {
+    const sp = spreadOf(p);
+    if (sp !== null && doc.spreads[sp].on) { if (!doc.spreads[sp].items.some(i => i.type === 'image')) return false; continue; }
+    const pg = doc.pages[p], L = LAYOUTS[pg.layout];
+    const n = pg.items.filter(i => i.type === 'image').length;
+    if (n < Math.min(L.max || 4, L.n)) return false;
+  }
+  return true;
+}
+function checkCompleted() { if (!sentCompleted && allPhotosIn()) { sentCompleted = true; metric('/completed'); } }
+let printLogged = 0;
+function logPrint() { if (Date.now() - printLogged > 5000) { printLogged = Date.now(); metric('/print'); } }
+addEventListener('beforeprint', logPrint);
+
 /* ---------------- fonts ---------------- */
 const FONTS = ['Anton', 'Archivo', 'Archivo Black', 'Archivo Narrow', 'Barlow Condensed', 'Bebas Neue', 'Big Shoulders Display', 'Oswald', 'Antonio',
   'Saira Extra Condensed', 'League Gothic', 'Six Caps', 'Staatliches', 'Teko', 'Fjalla One', 'Alfa Slab One', 'Abril Fatface', 'Bowlby One', 'Bungee',
@@ -63,6 +83,7 @@ function commit() {
   if (now === last) return;
   undoS.push(last); if (undoS.length > 80) undoS.shift();
   redoS = []; last = now; updUndo();
+  checkCompleted();
 }
 function restore(json) { doc = JSON.parse(json); last = json; if (!findItem(sel.id)) sel.id = null; renderAll(); }
 function undo() { if (!undoS.length) return; redoS.push(last); restore(undoS.pop()); updUndo(); }
@@ -681,12 +702,13 @@ $('#pdfBtn').addEventListener('click', async () => {
   toast('Rendering print-ready PDF…'); await nextFrame();
   const c = await printSheet(), P = PAPERS[doc.paper];
   download(ZR.pdfFromCanvas(c, P.w, P.h), `speedzine-${slug()}-${doc.paper}.pdf`);
+  metric('/pdf');
   toast(`PDF ready — print on ${P.label}, landscape, actual size.`, 4000);
 });
 $('#pngBtn').addEventListener('click', async () => {
   toast('Rendering PNG…'); await nextFrame();
   const c = await printSheet();
-  c.toBlob(b => { download(b, `speedzine-${slug()}-${doc.paper}.png`); hideToast(); }, 'image/png');
+  c.toBlob(b => { download(b, `speedzine-${slug()}-${doc.paper}.png`); hideToast(); metric('/png'); }, 'image/png');
 });
 $('#printBtn').addEventListener('click', async () => {
   toast('Preparing print…'); await nextFrame();
@@ -694,7 +716,7 @@ $('#printBtn').addEventListener('click', async () => {
   const pa = $('#printArea');
   pa.innerHTML = `<style>@page{size:${P.w}mm ${P.h}mm;margin:0}</style><img alt="">`;
   const img = $('img', pa);
-  img.onload = () => { hideToast(); try { window.print(); } catch (e) { toast('Printing is blocked here — download the PDF instead.'); } };
+  img.onload = () => { hideToast(); logPrint(); try { window.print(); } catch (e) { toast('Printing is blocked here — download the PDF instead.'); } };
   img.src = c.toDataURL('image/jpeg', 0.95);
 });
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 20)));
@@ -723,7 +745,7 @@ function hideToast() { $('#toast').hidden = true; }
 $('#resetBtn').addEventListener('click', async () => {
   if (!(await confirmBox('Start over?', 'This clears every page, photo and word in this zine. It can’t be undone.', 'Clear everything'))) return;
   IMGS.forEach(r => URL.revokeObjectURL(r.src)); IMGS.clear();
-  doc = newDoc(); sel = { page: 0, id: null }; undoS = []; redoS = []; last = JSON.stringify(doc); updUndo(); renderAll();
+  doc = newDoc(); sentCompleted = false; sel = { page: 0, id: null }; undoS = []; redoS = []; last = JSON.stringify(doc); updUndo(); renderAll();
 });
 
 /* ---------------- keyboard ---------------- */
