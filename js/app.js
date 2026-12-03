@@ -850,19 +850,20 @@ function composeSheet(pageImgs, paper, maxW = 1800) {
   });
   return c;
 }
+// Real zines made with speedZine (static files in /gallery/<slug>/: p1–p8.jpg + sheet.jpg)
+const FEATURED = [
+  { slug: 'usa-trip', title: 'USA Trip', author: '', desc: 'Our latest trip through North America' },
+  { slug: 'protest', title: 'Protest', author: '', desc: 'Justice, dignity and protection for all.' },
+  { slug: 'manolos-bar', title: 'Manolo\u2019s Bar', author: '', desc: 'Party hard at Manolo\u2019s' }
+];
 function buildSamples() {
-  gallery.samples = ['z01', 'loose', 'trails'].map((k, i) => {
-    const d = Art.demoZine(k, 420, 594);
-    return { id: 'sample-' + k, sample: true, title: d.title, author: d.author, paper: 'a4', createdAt: null,
-      pages: d.pages.map(c => c.toDataURL('image/jpeg', 0.85)), sheet: composeSheet(d.pages, 'a4').toDataURL('image/jpeg', 0.85), r: [-2.5, 1.8, -1.2][i] };
-  });
+  gallery.samples = FEATURED.map((f, i) => ({ id: 'featured-' + f.slug, title: f.title, author: f.author, desc: f.desc, paper: 'a4', createdAt: null,
+    pages: Array.from({ length: 8 }, (_, k) => `gallery/${f.slug}/p${k + 1}.jpg`), sheet: `gallery/${f.slug}/sheet.jpg`, r: [-2.5, 1.8, -1.2][i % 3] }));
 }
 function renderGallery() {
   const list = [...gallery.published, ...gallery.samples];
-  $('#ggrid').innerHTML = list.map((z, i) => `<button class="gcard" data-g="${i}" style="--r:${z.r ?? ((i * 37) % 7 - 3)}deg" aria-label="Open ${esc(z.title)} by ${esc(z.author)}">
-    <div class="cv"><img alt="" loading="lazy" src="${esc(z.pages[0])}"></div>
-    <h3>${esc(z.title)}${z.sample ? '<span class="tag">Sample</span>' : ''}</h3>
-    <p>${esc(z.author)} · ${esc((PAPERS[z.paper] || PAPERS.a4).label)}${z.createdAt ? ' · ' + esc(new Date(z.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</p></button>`).join('');
+  $('#ggrid').innerHTML = list.map((z, i) => `<button class="gcard" data-g="${i}" style="--r:${z.r ?? ((i * 37) % 7 - 3)}deg" aria-label="Open ${esc(z.title)}${z.author ? ' by ' + esc(z.author) : ''}">
+    <div class="cv"><img alt="" loading="lazy" src="${esc(z.pages[0])}"></div></button>`).join('');
   const b = $('#gBanner');
   if (!apiOK) { b.hidden = false; b.textContent = 'Preview mode: the gallery server isn’t connected here, so anything you publish only lives in this tab until you close it. On the live site, published zines are stored for everyone.'; }
   else b.hidden = true;
@@ -873,7 +874,7 @@ $('#ggrid').addEventListener('click', e => {
 });
 function openZine(z) {
   const P = ZR.panel(z.paper || 'a4');
-  openModal(`<h3 id="mTitle">${esc(z.title)}</h3><p class="cond" style="margin:0;color:var(--mute)">${esc(z.author)}${z.desc ? ' — ' + esc(z.desc) : ''}</p>
+  openModal(`<h3 id="mTitle">${esc(z.title)}</h3><p class="cond" style="margin:0;color:var(--mute)">${[z.author, z.desc].filter(Boolean).map(esc).join(' — ')}</p>
     <div class="row" style="margin-top:14px"><div class="seg" id="zTabs"><button class="on" data-t="book">Folded zine</button><button data-t="sheet">Full sheet</button></div></div><div class="mview" id="mview"></div>`);
   const show = (t) => {
     $$('#zTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
@@ -973,7 +974,7 @@ heroFonts.then(() => {
   // if the display fonts arrived late, repaint the procedural art once they're in
   if (!fontReady('Barlow Condensed') || !fontReady('Anton')) {
     Promise.all([document.fonts.load('800 40px "Barlow Condensed"'), document.fonts.load('40px Anton')]).then(() => {
-      if (fontReady('Barlow Condensed')) { paintHero(); buildSamples(); renderGallery(); }
+      if (fontReady('Barlow Condensed')) { paintHero(); }
     }).catch(() => 0);
   }
 });
