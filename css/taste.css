@@ -291,3 +291,13 @@ h3{font-weight:700}
   .modal{place-items:end center;padding:0}
   .mbox{border-radius:20px 20px 0 0;max-height:90vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+
+/* inspector header: item name on the left, small round red delete button on the
+   same line as the name. It sits outside the flow so it doesn't push the options down. */
+.ihead{position:relative;padding-right:40px;margin-bottom:4px}
+.ihead h4{margin:0;flex-direction:column;align-items:flex-start;gap:6px}
+.delbtn{position:absolute;right:0;top:-4px;width:28px;height:28px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--cut,#e5243b);color:#fff;cursor:pointer;box-shadow:0 2px 4px rgba(229,36,59,.25);transition:transform .15s var(--ease,ease),background .15s}
+.delbtn svg{width:14px;height:14px}
+.delbtn:hover{background:#c81b30;transform:scale(1.08)}
+.delbtn:active{transform:scale(.94)}
+.delbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

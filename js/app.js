@@ -473,7 +473,9 @@ function renderInspector() {
   if (f) {
     const it = f.it;
     if (textOnly) h += `<div class="backbar"><button class="backbtn" data-act="deselect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to ${on ? `pages ${sp + 1}–${sp + 2}` : esc(PAGE_NAMES[pi])} &amp; layout</button></div>`;
-    h += `<div class="sec"><h4>${it.type === 'image' ? 'Photo' : it.type === 'text' ? 'Text' : 'QR code'}<small>${it.role ? 'cover ' + it.role : ''}</small></h4>`;
+    const kind = it.type === 'image' ? 'photo' : it.type === 'text' ? 'text' : 'QR code';
+    h += `<div class="sec"><div class="ihead"><h4>${it.type === 'image' ? 'Photo' : it.type === 'text' ? 'Text' : 'QR code'}${it.role ? `<small>cover ${it.role}</small>` : ''}</h4>
+      <button class="delbtn" data-act="del" aria-label="Delete this ${kind}" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>`;
     if (it.type === 'image') {
       h += `<div class="row"><div class="seg"><button data-act="set" data-k="fit" data-v="fill" class="${it.fit !== 'fit' ? 'on' : ''}">Fill</button><button data-act="set" data-k="fit" data-v="fit" class="${it.fit === 'fit' ? 'on' : ''}">Fit</button></div>
         <label class="tgl"><input type="checkbox" data-k="bw" ${it.bw ? 'checked' : ''}> B&amp;W copy</label></div>
@@ -505,7 +507,7 @@ function renderInspector() {
         <div class="row"><span class="lbl" style="margin:0">Ink</span><input type="color" data-k="fg" value="${it.fg}"><span class="lbl" style="margin:0">Paper</span><input type="color" data-k="bgc" value="${it.bgc}"></div>
         <p class="note">Test-scan it after printing. Keep it at least 2 cm wide.</p>`;
     }
-    h += `<div class="row" style="margin-top:12px"><button class="btn sm ghost" data-act="front">Bring front</button><button class="btn sm ghost" data-act="back">Send back</button><button class="btn sm ghost" data-act="dup">Duplicate</button><button class="btn sm" data-act="del">Delete</button></div></div>`;
+    h += `<div class="row" style="margin-top:12px"><button class="btn sm ghost" data-act="front">Bring front</button><button class="btn sm ghost" data-act="back">Send back</button><button class="btn sm ghost" data-act="dup">Duplicate</button></div></div>`;
   } else {
     h += `<div class="empty"><b>Nothing selected</b>Click a photo, text or QR on the page to edit it. Drop photos straight onto the page from your desktop.</div>`;
   }
