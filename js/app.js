@@ -856,6 +856,7 @@ function composeSheet(pageImgs, paper, maxW = 1800) {
 // Real zines made with speedZine (static files in /gallery/<slug>/: p1–p8.jpg + sheet.jpg)
 const FEATURED = [
   { slug: 'usa-trip', title: 'USA Trip', author: '', desc: 'Our latest trip through North America' },
+  { slug: 'the-wedding', title: 'The Wedding', author: '', desc: '12/09/2026' },
   { slug: 'protest', title: 'Protest', author: '', desc: 'Justice, dignity and protection for all.' },
   { slug: 'manolos-bar', title: 'Manolo\u2019s Bar', author: '', desc: 'Party hard at Manolo\u2019s' }
 ];
