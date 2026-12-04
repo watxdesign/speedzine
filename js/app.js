@@ -867,9 +867,7 @@ function renderGallery() {
   const list = [...gallery.published, ...gallery.samples];
   $('#ggrid').innerHTML = list.map((z, i) => `<button class="gcard" data-g="${i}" style="--r:${z.r ?? ((i * 37) % 7 - 3)}deg" aria-label="Open ${esc(z.title)}${z.author ? ' by ' + esc(z.author) : ''}">
     <div class="cv"><img alt="" loading="lazy" src="${esc(z.pages[0])}"></div></button>`).join('');
-  const b = $('#gBanner');
-  if (!apiOK) { b.hidden = false; b.textContent = 'Preview mode: the gallery server isn’t connected here, so anything you publish only lives in this tab until you close it. On the live site, published zines are stored for everyone.'; }
-  else b.hidden = true;
+  $('#gBanner').hidden = true;
 }
 $('#ggrid').addEventListener('click', e => {
   const c = e.target.closest('[data-g]'); if (!c) return;
