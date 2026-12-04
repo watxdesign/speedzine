@@ -619,7 +619,7 @@ document.fonts.addEventListener?.('loadingdone', () => { scheduleThumbs(); });
 const BG = ['#f6f5f1', '#ffffff', '#f4ead8', '#202020', '#2350ff', '#7fa8f5', '#f2b8ea', '#dbe85a', '#8ed8b4'];
 function renderToolbar() {
   $('#paperSeg').innerHTML = Object.entries(PAPERS).map(([k, p]) => `<button data-paper="${k}" class="${doc.paper === k ? 'on' : ''}" title="${p.unit}">${p.label}</button>`).join('');
-  $('#bgSw').innerHTML = BG.map(c => `<button class="sw${doc.bg === c ? ' on' : ''}" style="background:${c}" data-bg="${c}" aria-label="Background ${c}"></button>`).join('');
+  $('#bgSw').innerHTML = BG.map(c => `<button class="sw${doc.bg === c ? ' on' : ''}" style="background:${c}" data-bg="${c}" aria-label="Zine background ${c}"></button>`).join('');
   $('#bgPick').value = doc.bg;
   $('#viewSeg').innerHTML = [['edit', 'Edit'], ['book', 'Folded zine'], ['sheet', 'Print sheet']].map(([k, l]) => `<button data-view="${k}" class="${view === k ? 'on' : ''}">${l}</button>`).join('');
   $('#guidesChk').checked = doc.guides;
