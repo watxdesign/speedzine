@@ -50,7 +50,7 @@ function loadFont(name) {
     if (PRELOADED.includes(name)) return done();
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(name).replace(/%20/g, '+') + '&display=swap';
+    l.href = '/fonts/zine/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.css';
     l.onload = done; l.onerror = () => { l.remove(); res(false); };
     document.head.appendChild(l);
   });
