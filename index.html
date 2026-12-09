@@ -21,7 +21,8 @@
 <link rel="stylesheet" href="/fonts/ui.css">
 <link rel="stylesheet" href="css/app.css?v=t1">
 <link rel="stylesheet" href="css/taste.css?v=t10">
-<script>try{const t=localStorage.getItem("sz-theme");if(t){document.documentElement.dataset.sz=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
+<!-- Light mode only for now (theme switch hidden). To bring back the switch, restore: try{const t=localStorage.getItem("sz-theme");if(t){...}}catch(e){} -->
+<script>document.documentElement.dataset.sz="light";document.documentElement.style.colorScheme="light";</script>
 <!-- Vercel Web Analytics (plain HTML version: no npm package needed) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -315,7 +316,7 @@
 <script src="js/render.js?v=t2"></script>
 <script src="js/foldanim.js?v=t1"></script>
 <script src="js/app.js?v=t8"></script>
-<script src="js/site.js?v=t3"></script>
+<script src="js/site.js?v=t4"></script>
 <script src="/js/vendor/lucide.min.js"></script>
 <script>{try{lucide.createIcons({attrs:{'stroke-width':2.2}})}catch(e){}}</script>
 </body>

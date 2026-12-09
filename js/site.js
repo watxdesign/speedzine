@@ -40,6 +40,7 @@
 /* light / dark switch — stored on data-sz so the host page can't override it */
 {
   const btn = document.getElementById('themeBtn'), root = document.documentElement;
+  if (btn) {
   const sys = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => {
     if (root.dataset.sz) return root.dataset.sz === 'dark';
@@ -56,6 +57,7 @@
   sys.addEventListener?.('change', sync);
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-sz'] });
   sync();
+  }
 }
 
 /* hero stickers: drag them anywhere inside the hero */
