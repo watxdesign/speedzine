@@ -191,6 +191,9 @@ h3{font-weight:700}
 
 /* footer statement on ink */
 .foot{background:var(--night);color:var(--nink);border:0;padding-block:56px 36px}
+/* cut line between the last band and the footer: dashed cut-red, like a tear-off edge */
+.foot{position:relative}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-2.5px;height:5px;background:var(--cut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5'%3E%3Crect width='14' height='5' rx='2.5'/%3E%3C/svg%3E") 0 0/24px 5px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5'%3E%3Crect width='14' height='5' rx='2.5'/%3E%3C/svg%3E") 0 0/24px 5px repeat-x;pointer-events:none}
 .foot .logo{font-size:clamp(56px,13vw,190px);font-weight:900;gap:.12em;letter-spacing:-.05em;width:100%}
 .foot .mark{width:.62em;height:.62em}.foot .mark svg{width:100%;height:100%}
 .foot nav a{color:var(--nmute);font-size:15px;transition:color .2s}
